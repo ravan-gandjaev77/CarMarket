@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: CarMarket
+
+  datasource:
+    url: jdbc:h2:mem:carmarketdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database-platform: org.hibernate.dialect.H2Dialect
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  profiles:
+    active: dev
+
+logging:
+  level:
+    com.example.CarMarket: DEBUG
+    org.springframework: INFO
+  file:
+    name: logs/app.log
+
+app:
+  name: CarMarket
+  version: 1.0
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Car Market</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" th:href="@{/static/style.css}">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <h1 class="text-center mb-4 text-primary">🚗 Car Market</h1>
+
+    <!-- FORM -->
+    <div class="card shadow p-3 mb-4">
+        <form action="/add" method="post" enctype="multipart/form-data">
+
+            <div class="mb-2">
+                <input type="text" name="model" class="form-control" placeholder="Car Model">
+            </div>
+
+            <div class="mb-2">
+                <input type="number" name="price" class="form-control" placeholder="Price">
+            </div>
+
+            <div class="mb-2">
+                <input type="file" name="file" class="form-control">
+            </div>
+
+            <button class="btn btn-success w-100">Add Car</button>
+        </form>
+    </div>
+
+    <!-- CAR LIST -->
+    <div class="row">
+
+        <div class="col-md-4 mb-3" th:each="car : ${cars}">
+
+            <div class="card shadow-sm">
+
+                <img th:if="${car.imageName != null}"
+                     th:src="@{'/images/' + ${car.imageName}}"
+                     class="card-img-top"
+                     style="height:200px; object-fit:cover;">
+
+                <div class="card-body text-center">
+                    <h5 class="card-title" th:text="${car.model}"></h5>
+                    <p class="text-success fw-bold"
+                       th:text="${car.price} + ' $'"></p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
